@@ -79,5 +79,6 @@ is Impossible.
 
 
 
-
+| Lab | Skills | Status |
+| --- | --- | --- |
 | [SQL Injection in Wireshark](sql-injection-wireshark) | Wireshark, SQL injection, prepared statements | Complete |
