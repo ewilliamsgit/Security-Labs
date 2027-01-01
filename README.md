@@ -1,7 +1,7 @@
 # Security Labs
 
-Small, hands-on labs I use to practice cybersecurity skills. Each folder
-includes the goal, the steps I took, evidence, and what I learned.
+Small, hands-on labs I use to practice and provide evidence for cybersecurity skills listed on my resume. Each folder
+includes the goal, the steps I took, evidence, and what I learned. 
 
 All testing is done on my own computer or on platforms made for practice.
 
