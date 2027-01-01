@@ -18,17 +18,20 @@ Injection page and ran three inputs one at a time.
 **Normal input (`1`)** returns a single user, which is how the page is supposed
 to behave.
 
-![Normal result](screenshots/01-normal.png)
+<img width="237" height="85" alt="Screenshot 2026-12-31 233021" src="https://github.com/user-attachments/assets/0c5a4b09-5bcb-495a-acad-6c8352f2840f" />
+
 
 **A single quote (`1'`)** throws a database error. That's the tell: my input is
 reaching the database unchecked, so the page is vulnerable.
 
-![SQL error](screenshots/02-error.png)
+<img width="466" height="17" alt="Screenshot 2026-12-31 233029" src="https://github.com/user-attachments/assets/13bf4006-3509-4517-910b-990568b95403" />
+
 
 **The attack (`1' OR '1'='1`)** returns the entire user list. The condition is
 always true, so the query hands back every row instead of one.
 
-![Attack result — full user list](screenshots/03-attack.png)
+<img width="203" height="204" alt="Screenshot 2026-12-31 233035" src="https://github.com/user-attachments/assets/9b9a1193-a26a-4f20-9e3f-964acbe9ab35" />
+
 
 ## Phase 2 — Finding the attack as a defender
 
@@ -38,7 +41,8 @@ traffic, so I switched to Wireshark and read the capture.
 The filter `http.request.uri contains "sqli"` pulls out only the requests to the
 vulnerable page, so I'm not digging through hundreds of packets.
 
-![Filtered packet list](screenshots/04-wireshark-list.png)
+<img width="470" height="150" alt="Screenshot 2026-12-31 233136" src="https://github.com/user-attachments/assets/5e670486-aa62-455b-8e77-433ebcb8ad7e" />
+
 
 I right-clicked the **last** request (I ran the inputs in order, so the last one
 is the attack) and chose **Follow → HTTP Stream**. A single packet only shows
@@ -47,7 +51,7 @@ whole exchange into one window: the **red** is the request my browser sent, wher
 `%27` is the encoded single quote that proves the injection, and the **blue** is
 the server's response with the user data.
 
-![HTTP stream — request and response](screenshots/05-wireshark-stream.png)
+<img width="289" height="260" alt="Screenshot 2026-12-31 233142" src="https://github.com/user-attachments/assets/8f0ff8fb-5c49-4db9-92a2-a745fc35152f" />
 
 ## Phase 3 — Confirming the fix
 
@@ -57,12 +61,13 @@ properly secured page should do: the injection doesn't run, so no data leaks.
 ("Impossible" doesn't mean literally unbreakable; it means the code is written
 to stop the attack.)
 
-![Attack fails at Impossible level](screenshots/06-fixed.png)
+<img width="246" height="125" alt="Screenshot 2026-12-31 233152" src="https://github.com/user-attachments/assets/3dc90afb-f388-458d-a507-5172ecbc04ab" />
 
-The URL still shows I ran the attack, and the bottom confirms the security level
+
+The URL still shows I ran the attack ('%27' response in the URL), and the bottom confirms the security level
 is Impossible.
 
-![Proof — URL and security level](screenshots/07-fixed-proof.png)
+<img width="298" height="272" alt="Screenshot 2026-12-31 233202" src="https://github.com/user-attachments/assets/39fab29b-34f5-41d9-a855-0f5ff66fba4e" />
 
 ---
 
