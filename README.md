@@ -7,11 +7,6 @@ All testing is done on my own computer or on platforms made for practice.
 
 ## Labs
 
+| Lab | Skills | Status |
+| --- | --- | --- |
 | [SQL Injection in Wireshark](sql-injection-wiresharklab) | Wireshark, SQL injection, prepared statements | Complete |
-
----
-
-## Acknowledgments
-
-Steps adapted from a guided walkthrough. I used AI to help plan and format
-this lab, and I ran the tests and recorded the results myself.
